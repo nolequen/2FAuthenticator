@@ -34,6 +34,7 @@
 import { ref } from "vue";
 
 import IconTrash from "lucide-static/icons/trash.svg";
+import { clearIconCache } from "../siteIconCache";
 
 const deleteConfirm = ref(false);
 const deleteComplete = ref(false);
@@ -44,6 +45,7 @@ async function deleteEverything() {
     .catch((error) => console.warn(error));
   await chrome.storage.sync.clear();
   await chrome.storage.local.clear();
+  clearIconCache();
   chrome.runtime.sendMessage({ action: "lock" });
   deleteConfirm.value = false;
   deleteComplete.value = true;
